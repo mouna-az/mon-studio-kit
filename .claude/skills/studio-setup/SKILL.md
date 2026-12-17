@@ -37,10 +37,10 @@ Wait for the answers. Fill gaps with sensible defaults (studio name "Mon Studio"
 **TikTok:** open `https://www.tiktok.com/@<handle>` in the browser. Read followers, likes and the last few posts (the stats script from `studio-refresh` step 1A). Show it back in one line: "I found @x: 1,240 followers, 38 videos, the latest on Dec 3. Is that you?" If the page says the account doesn't exist, ask for the handle again. A private account: say stats will stay empty, ideas will still come.
 
 **Instagram:** Instagram shows almost nothing to visitors who aren't logged in, so the studio reads it through **their own Instagram session in the browser**.
-1. Open `https://www.instagram.com/<igHandle>/` in the built-in browser (or Claude in Chrome, where they're usually already signed in) and run the profile script from `studio-refresh` step 1B.
-2. If it returns `needLogin` (or the page shows a login screen): tell them, in plain words: "Instagram only shows your stats to people who are signed in. Please sign in to Instagram yourself in the browser panel on the right (I never type passwords). Tell me when it's done." Wait, then run it again. **Never type their password or a code for them.** If they'd rather not sign in, keep Instagram in `platforms` but say: their own stats will come from Insights screenshots they send, and competitor scans will be limited.
+1. Open `https://www.instagram.com/` in the built-in browser (or Claude in Chrome, where they're usually already signed in). If they're signed in, the menu has a link to their own profile: that's their handle if they don't know it.
+2. If they're not signed in (a login screen, or the step 1B script of `studio-refresh` returns `needLogin`): tell them, in plain words: "Instagram only shows your stats to people who are signed in. Please sign in to Instagram yourself in the browser panel on the right (I never type passwords). Tell me when it's done." Wait, then run the step 1B script with `ME=true`. **Never type their password or a code for them.** If they'd rather not sign in, keep Instagram in `platforms` but say: their own stats will come from Insights screenshots they send, and competitor scans will be limited.
 3. Show it back: "I found @x on Instagram: 820 followers, 54 posts, the latest on Dec 5. Is that you?"
-4. Tell them once, honestly: "Instagram keeps saves, shares and the views of photos and carousels private. For those, send me a screenshot of a post's Insights any time and I'll add them." If Instagram shows a "confirm it's you" or "suspicious activity" screen, stop, tell them to handle it in the Instagram app, and carry on without Instagram for now.
+4. Tell them once, honestly: "Instagram keeps saves and the views of photos and carousels private. For those, send me a screenshot of a post's Insights any time and I'll add them." If Instagram shows a "confirm it's you" or "suspicious activity" screen, stop, tell them to handle it in the Instagram app, and carry on without Instagram for now.
 
 ## 4. Create the page
 1. Call `mcp__claude-artifacts__guide` with topic `pages` once (rules for publishing).
@@ -91,6 +91,6 @@ Then tell them in plain words: "Every morning at 7:00 your studio fills itself, 
 - **Calendar**: your month at a glance, with your real posts (and their covers) and your planned ideas. Overdue ones are flagged.
 - **Posts**: every post with its cover. Open one to see how it did vs your typical post, and a caption check (call to action, opening line, comment question, hashtags).
 - **Competitors**: add a TikTok or Instagram handle (or paste a profile link), it gets studied at the next update.
-- **Instagram numbers**: Instagram keeps saves, shares and the views of photos and carousels private. Send me a screenshot of a post's Insights and I'll fill them in.
+- **Instagram numbers**: Instagram keeps saves and the views of photos and carousels private (Insights need a free Creator or Business account). Send me a screenshot of a post's Insights and I'll fill them in.
 - **My stats**: views, followers, save rate, and a short review after every update.
 - To change anything later (handle, times, colors): just tell Claude in this folder.

@@ -39,7 +39,7 @@ Your studio updates itself at 7:00, **as long as the Claude app is open and the 
 ## Questions
 - **Is my page public?** No. It's private, on your own claude.ai account. Only you can change it.
 - **Will Claude post for me?** No. It only reads public TikTok and Instagram pages and your own stats. It never posts, likes, comments, follows or sends messages.
-- **Does it work with Instagram?** Yes: TikTok, Instagram, or both in the same studio. Instagram keeps saves, shares and the views of photos and carousels private, so those show "—" until you send Claude a screenshot of the post's Insights. If Instagram signs you out or asks "is this you?", Claude stops and tells you. It never types your password.
+- **Does it work with Instagram?** Yes: TikTok, Instagram, or both in the same studio. You get likes, comments, shares and Reel views. Instagram keeps saves and the views of photos and carousels private, so those show "—" until you send Claude a screenshot of the post's Insights (Insights need a free Creator or Business account, which you can switch to in the Instagram app). If Instagram signs you out or asks "is this you?", Claude stops and tells you. It never types your password.
 - **I only use TikTok and want to add Instagram later.** Tell Claude in the kit folder: "add my Instagram @…".
 - **Can I change my times, colors or niche?** Yes. Tell Claude in the kit folder, in your own words.
 - **Do the ideas copy other creators?** No. Claude takes the *mechanism* that works (a list, a choice question, a numbered series…), never their words.
