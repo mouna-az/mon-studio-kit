@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+studio/data/*
+!studio/data/.gitkeep
+studio/thumbs/*
+!studio/thumbs/.gitkeep
