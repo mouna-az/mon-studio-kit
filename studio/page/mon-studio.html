@@ -1,5 +1,5 @@
 <title>Mon Studio</title>
-<meta name="claude:search" content="A personal TikTok creator studio: daily video and carousel ideas to approve, a month content calendar, a posts grid with cover thumbnails, and a post audit comparing each post to the creator's typical results with a caption check. Soft cream, pink and butter-yellow look with a khaki sidebar, like a social media command center or content planner.">
+<meta name="claude:search" content="A personal TikTok and Instagram creator studio: daily video and carousel ideas to approve, a month content calendar, a posts grid with cover thumbnails, and a post audit comparing each post to the creator's typical results with a caption check. Soft cream, pink and butter-yellow look with a khaki sidebar, like a social media command center or content planner.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -334,7 +334,8 @@ td img{width:34px;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:bl
         <button class="btn ghost small" id="cal-today" type="button">Today</button>
         <span class="grow"></span>
         <label class="label" for="cal-fmt">Format</label>
-        <select id="cal-fmt"><option value="">All formats</option><option value="video">Video</option><option value="carousel">Carousel</option></select>
+        <select id="cal-fmt"><option value="">All formats</option><option value="video">Video / Reel</option><option value="carousel">Carousel / Photo</option></select>
+        <label class="label plat-only" for="cal-plat" hidden>Platform</label><select id="cal-plat" class="plat-only" hidden><option value="">Both</option><option value="tiktok">TikTok</option><option value="instagram">Instagram</option></select>
       </div>
       <div id="cal-month">
         <div class="cal"><div class="cal-head"><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div></div><div class="cal-grid" id="cal-grid"></div></div>
@@ -357,7 +358,8 @@ td img{width:34px;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:bl
         <p class="muted">Open a post to see how it did against your typical post and to check its caption.</p></div>
       <div class="bar"><label class="label" for="p-sort">Sort by</label>
         <select id="p-sort"><option value="date">Newest</option><option value="views">Most views</option><option value="sr">Best save rate</option><option value="er">Best engagement</option></select>
-        <label class="label" for="p-fmt">Format</label><select id="p-fmt"><option value="">All</option><option value="video">Video</option><option value="carousel">Carousel</option></select>
+        <label class="label" for="p-fmt">Format</label><select id="p-fmt"><option value="">All</option><option value="video">Video / Reel</option><option value="carousel">Carousel / Photo</option></select>
+        <label class="label plat-only" for="p-plat" hidden>Platform</label><select id="p-plat" class="plat-only" hidden><option value="">Both</option><option value="tiktok">TikTok</option><option value="instagram">Instagram</option></select>
         <label class="toggle"><input type="checkbox" id="p-old"> include posts before the niche</label></div>
       <div class="pgrid" id="pgrid"></div>
     </section>
@@ -379,7 +381,7 @@ td img{width:34px;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:bl
       <div class="counters">
         <div class="counter"><span class="label">Followers</span><span class="num tabnum" id="k-followers">–</span><span class="word">and growing</span><hr><p id="k-followers-note">Waiting for data.</p></div>
         <div class="counter"><span class="label">Views per post</span><span class="num tabnum" id="k-views">–</span><span class="word">on average</span><hr><p id="k-views-note">Niche posts.</p></div>
-        <div class="counter"><span class="label">Save rate</span><span class="num tabnum" id="k-saves">–</span><span class="word">your best signal</span><hr><p>Saves per 100 views.</p></div>
+        <div class="counter"><span class="label">Save rate</span><span class="num tabnum" id="k-saves">–</span><span class="word">your best signal</span><hr><p id="k-saves-note">Saves per 100 views.</p></div>
         <div class="counter"><span class="label">Comments</span><span class="num tabnum" id="k-comments">–</span><span class="word">to grow</span><hr><p id="k-comments-note">On your niche posts.</p></div>
       </div>
       <div class="panel">
@@ -397,15 +399,16 @@ td img{width:34px;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:bl
       <div class="sec-head"><span class="label">Winning videos</span><h2>What's taking off in your niche</h2>
         <p class="muted">“18× their usual” means the video got 18 times that creator's usual views. So the success comes from the idea, not the size of the account.</p></div>
       <div class="filters"><label class="label" for="f-creator">Creator</label><select id="f-creator"><option value="">All</option></select>
-        <label class="label" for="f-format">Format</label><select id="f-format"><option value="">All</option><option value="video">Video</option><option value="carousel">Carousel</option></select></div>
+        <label class="label" for="f-format">Format</label><select id="f-format"><option value="">All</option><option value="video">Video / Reel</option><option value="carousel">Carousel / Photo</option></select>
+        <label class="label plat-only" for="f-plat" hidden>Platform</label><select id="f-plat" class="plat-only" hidden><option value="">Both</option><option value="tiktok">TikTok</option><option value="instagram">Instagram</option></select></div>
       <div class="cards" id="winners"></div>
     </section>
 
     <!-- COMPETITORS -->
     <section class="view" id="v-competitors" data-v="competitors" hidden>
       <div class="sec-head"><span class="label">Competitors</span><h2>Accounts I'm watching</h2>
-        <p class="muted">Add a TikTok account and I'll analyze it tomorrow morning. Untick an account to stop following it.</p></div>
-      <form class="bar" id="add-form"><label class="label" for="add-handle">Add</label><input type="text" id="add-handle" placeholder="@handle" autocomplete="off" spellcheck="false"><button class="btn small" type="submit">Add account</button></form>
+        <p class="muted" id="comp-note">Add an account and I'll analyze it tomorrow morning. Untick an account to stop following it.</p></div>
+      <form class="bar" id="add-form"><label class="label" for="add-handle">Add</label><input type="text" id="add-handle" placeholder="@handle" autocomplete="off" spellcheck="false"><select id="add-plat" class="plat-only" aria-label="Platform" hidden><option value="tiktok">TikTok</option><option value="instagram">Instagram</option></select><button class="btn small" type="submit">Add account</button></form>
       <div class="panel" style="padding:0" id="creators"></div>
     </section>
 
@@ -423,14 +426,24 @@ td img{width:34px;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:bl
 {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* Everything personal comes from the db doc meta/config (written by the studio-setup skill):
-     {handle, studioName, timezone, niche, topics[], series:[{name,color}],
+     {platforms:["tiktok","instagram"], handle (TikTok), igHandle (Instagram), studioName, timezone, niche, topics[], series:[{name,color}],
       slots:["18:00"], extraSlots:{"6":["10:00"]} (0 = Monday), refreshHour:7, colors:{"--rose":"#..."}} */
-  const DEFAULT = {handle:'', studioName:'Mon Studio', timezone:null, series:[], slots:['18:00'], extraSlots:{}, refreshHour:7, colors:{}};
+  const DEFAULT = {platforms:null, handle:'', igHandle:'', studioName:'Mon Studio', timezone:null, series:[], slots:['18:00'], extraSlots:{}, refreshHour:7, colors:{}};
   let CFG = Object.assign({}, DEFAULT);
   try{ const c = localStorage.getItem('monstudio-cfg'); if(c) CFG = Object.assign({}, DEFAULT, JSON.parse(c)); }catch(e){}
   const browserTZ = (()=>{ try{ return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; }catch(e){ return 'UTC'; } })();
   let TZ = CFG.timezone || browserTZ;
   const atHour = () => (CFG.refreshHour||7)+':00';
+  // platforms: a post, idea, winner or creator without "platform" is TikTok (older studios)
+  const PL = {tiktok:'TikTok', instagram:'Instagram'};
+  const platOf = x => x && x.platform==='instagram' ? 'instagram' : 'tiktok';
+  const platforms = () => { const p=(Array.isArray(CFG.platforms)?CFG.platforms:[]).filter(x=>PL[x]); return p.length ? p : (CFG.igHandle && !CFG.handle ? ['instagram'] : ['tiktok']); };
+  const both = () => platforms().length>1;
+  const vidWord = pl => pl==='instagram' ? 'Reel' : 'Video';
+  const typeName = p => p.type==='video' ? vidWord(platOf(p)) : p.type==='photo' ? 'Photo' : 'Carousel';
+  const has = v => v!=null && v!=='' && !Number.isNaN(+v);
+  const num = v => has(v) ? nf.format(+v) : '—';
+  const profileUrl = (pl, hd) => pl==='instagram' ? 'https://www.instagram.com/'+encodeURIComponent(hd)+'/' : 'https://www.tiktok.com/@'+encodeURIComponent(hd);
   const nf = new Intl.NumberFormat('en-US');
   const kfmt = v => v>=10000 ? (v/1000).toFixed(v>=100000?0:1).replace(/\.0$/,'')+'K' : nf.format(v);
   const $ = id => document.getElementById(id);
@@ -474,7 +487,9 @@ td img{width:34px;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:bl
     const root = document.documentElement.style;
     for(const k in (CFG.colors||{})){ if(/^--[a-z-]+$/.test(k) && /^#[0-9a-fA-F]{3,8}$/.test(CFG.colors[k])) root.setProperty(k, CFG.colors[k]); }
     $('brand-name').textContent = CFG.studioName || 'Mon Studio';
-    $('brand-sub').textContent = (CFG.handle ? '@'+CFG.handle+' · ' : '') + 'TikTok';
+    $('brand-sub').textContent = platforms().map(pl=>{ const hd = pl==='instagram' ? CFG.igHandle : CFG.handle; return (hd ? '@'+hd+' · ' : '')+PL[pl]; }).join('  ');
+    document.querySelectorAll('.plat-only').forEach(n=>n.hidden=!both());
+    if(!both()) $('add-plat').value = platforms()[0];
     document.title = CFG.studioName || 'Mon Studio';
     const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
     const extra = Object.keys(CFG.extraSlots||{}).filter(k=>(CFG.extraSlots[k]||[]).length).map(k=>days[+k]+' '+CFG.extraSlots[k].join(', ')).join(' · ');
@@ -530,14 +545,15 @@ td img{width:34px;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:bl
   const STATUS = {new:'New', valide:'Approved', planifie:'Planned', publie:'Posted', pas_pour_moi:'Skipped', archive:'Archived'};
   function mock(it){
     const vid = it.format==='video';
-    return h('div',{class:'mock'+(vid?' vid':''),'aria-hidden':'true'}, h('small',{text:vid?'▶ VIDEO':'▦ '+(it.slides||7)+' SLIDES'}), h('span',{text:it.onScreen||it.hook||it.title||''}));
+    return h('div',{class:'mock'+(vid?' vid':''),'aria-hidden':'true'}, h('small',{text:vid?'▶ '+(it.platform==='instagram'?'REEL':'VIDEO'):'▦ '+(it.slides||7)+' SLIDES'}), h('span',{text:it.onScreen||it.hook||it.title||''}));
   }
   const REASONS = ['Not my style','Already done','Too hard to film','Off my niche'];
   function ideaCard(it, mode){
     const w = it.inspiredBy ? winnerById(it.inspiredBy.winnerId) : null;
-    const fmt = it.format==='video' ? `Video · ~${it.durationSec||30}s` : `Carousel · ${it.slides||7} slides`;
+    const fmt = it.format==='video' ? `${it.platform==='instagram'?'Reel':it.platform==='both'?'Video / Reel':'Video'} · ~${it.durationSec||30}s` : `Carousel · ${it.slides||7} slides`;
+    const ip = it.platform==='both' ? 'TikTok + Instagram' : it.platform && PL[it.platform];
     const card = h('article',{class:'card'},
-      h('div',{class:'meta'}, h('span',{class:'tag'+(it.format==='video'?' butter':''),text:fmt}), it.series? h('span',{class:'pill',text:it.series}):null,
+      h('div',{class:'meta'}, h('span',{class:'tag'+(it.format==='video'?' butter':''),text:fmt}), both()&&ip? h('span',{class:'pill',text:ip}):null, it.series? h('span',{class:'pill',text:it.series}):null,
         it.plannedDate && (it.status==='planifie'||it.status==='publie') ? h('span',{class:'pill '+(it.status==='publie'?'good':it.plannedDate<todayStr?'bad':'warn'),text:(it.status==='publie'?'Posted ':'Planned ')+fmtDay(it.plannedDate)+(it.plannedSlot?' · '+it.plannedSlot:'')}) : null,
         it.status==='pas_pour_moi' && it.reason ? h('span',{class:'pill bad',text:it.reason}):null),
       h('div',{class:'ihead'}, mock(it), h('div',{style:'display:grid;gap:8px'}, h('h3',{text:it.title||'Idea'}), h('p',{class:'idea-hook',text:it.hook||''}))),
@@ -584,8 +600,9 @@ td img{width:34px;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:bl
   function inspLine(it, w){
     const src = it.inspiredBy || {};
     const url = safeUrl(src.url || (w&&w.url)), handle = src.handle || (w&&w.handle), x = src.x || (w&&w.x);
+    const pl = src.platform || (w&&w.platform), on = both()&&pl&&PL[pl] ? ' on '+PL[pl] : '';
     if(!handle && !url) return null;
-    return h('div',{class:'insp'}, h('span',{text:'Inspired by'}), url ? h('a',{href:url,target:'_blank',rel:'noopener',text:'@'+(handle||'video')+' ↗'}) : h('span',{text:'@'+handle}), x ? h('span',{class:'x',text:Math.round(x)+'× their usual'}) : null);
+    return h('div',{class:'insp'}, h('span',{text:'Inspired by'}), url ? h('a',{href:url,target:'_blank',rel:'noopener',text:'@'+(handle||'video')+on+' ↗'}) : h('span',{text:'@'+handle+on}), x ? h('span',{class:'x',text:Math.round(x)+'× their usual'}) : null);
   }
 
   // overlay
@@ -609,10 +626,11 @@ td img{width:34px;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:bl
   // calendar data
   const postDay = p => ymd(new Date(p.postedAt));
   function calItems(){
-    const fmt=$('cal-fmt').value, items=[];
+    const fmt=$('cal-fmt').value, cp=both()?$('cal-plat').value:'', items=[];
     const pf = p => p.type==='video' ? 'video' : 'carousel';
-    S.posts.filter(p=>p.postedAt && (!fmt||pf(p)===fmt)).forEach(p=>items.push({d:postDay(p),kind:'posted',fmt:pf(p),text:p.cover,post:p,t:p.postedAt}));
-    S.ideas.filter(i=>i.plannedDate && (i.status==='planifie'||i.status==='publie') && (!fmt||i.format===fmt)).forEach(i=>{
+    const tagPl = x => both() ? (platOf(x)==='instagram'?'IG · ':'TT · ') : '';
+    S.posts.filter(p=>p.postedAt && (!fmt||pf(p)===fmt) && (!cp||platOf(p)===cp)).forEach(p=>items.push({d:postDay(p),kind:'posted',fmt:pf(p),text:tagPl(p)+(p.cover||''),post:p,t:p.postedAt}));
+    S.ideas.filter(i=>i.plannedDate && (i.status==='planifie'||i.status==='publie') && (!fmt||i.format===fmt) && (!cp||!i.platform||i.platform==='both'||i.platform===cp)).forEach(i=>{
       if(i.status==='publie' && (i.postId || items.some(x=>x.post && x.d===i.plannedDate))) return;
       items.push({d:i.plannedDate,kind:i.status==='publie'?'posted':(i.plannedDate<todayStr?'overdue':'planned'),fmt:i.format,text:i.title||i.hook,idea:i,t:i.plannedDate+'T'+(i.plannedSlot||'12:00')});
     });
@@ -677,12 +695,12 @@ td img{width:34px;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:bl
   $('cal-prev').addEventListener('click',()=>{ if(calMode==='month') shiftMonth(-1); else weekStart=addDays(weekStart,-7); renderCalendar(); });
   $('cal-next').addEventListener('click',()=>{ if(calMode==='month') shiftMonth(1); else weekStart=addDays(weekStart,7); renderCalendar(); });
   $('cal-today').addEventListener('click',()=>{ calMonth=todayStr.slice(0,7); weekStart=mondayOf(todayStr); renderCalendar(); });
-  $('cal-fmt').addEventListener('change',renderCalendar);
+  $('cal-fmt').addEventListener('change',renderCalendar); $('cal-plat').addEventListener('change',renderCalendar);
 
   // pipeline
   function kcard(it){
     const p = it.postId && postById(it.postId), img = p && safeImg(p.thumb);
-    const sub = it.plannedDate ? fmtDay(it.plannedDate)+(it.plannedSlot?' · '+it.plannedSlot:'') : (it.format==='video'?'Video':'Carousel')+(it.series?' · '+it.series:'');
+    const sub = it.plannedDate ? fmtDay(it.plannedDate)+(it.plannedSlot?' · '+it.plannedSlot:'') : (it.format==='video'?vidWord(it.platform):'Carousel')+(both()&&PL[it.platform]?' · '+PL[it.platform]:'')+(it.series?' · '+it.series:'');
     return h('button',{class:'kcard',type:'button',onclick:()=>openIdea(it)}, img? h('img',{src:img,alt:''}) : mock(it), h('div',null, h('b',{text:it.title||it.hook||'Idea'}), h('span',{text:sub})));
   }
   function renderPipeline(){
@@ -705,41 +723,44 @@ td img{width:34px;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:bl
   }
 
   // metrics
+  // Instagram hides some numbers (views on photos/carousels, saves, often shares): those are null, shown as "—" and left out of medians
   const pct=(a,b)=>b?a/b*100:0;
+  const rate=(a,b)=>has(a)&&has(b)&&+b>0 ? pct(+a,+b) : null;
   const M = {
-    views:{name:'Views',ic:'◉',f:p=>p.views||0,fmt:v=>kfmt(Math.round(v))},
-    er:{name:'Engagement rate',ic:'✦',f:p=>pct((p.likes||0)+(p.comments||0)+(p.shares||0)+(p.saves||0),p.views),fmt:v=>v.toFixed(1)+'%'},
-    lr:{name:'Like rate',ic:'♡',f:p=>pct(p.likes||0,p.views),fmt:v=>v.toFixed(1)+'%'},
-    sr:{name:'Save rate',ic:'⌑',f:p=>pct(p.saves||0,p.views),fmt:v=>v.toFixed(1)+'%'},
-    shr:{name:'Share rate',ic:'↗',f:p=>pct(p.shares||0,p.views),fmt:v=>v.toFixed(2)+'%'}
+    views:{name:'Views',ic:'◉',f:p=>has(p.views)?+p.views:null,fmt:v=>kfmt(Math.round(v))},
+    er:{name:'Engagement rate',ic:'✦',f:p=>rate((+p.likes||0)+(+p.comments||0)+(+p.shares||0)+(+p.saves||0),p.views),fmt:v=>v.toFixed(1)+'%'},
+    lr:{name:'Like rate',ic:'♡',f:p=>rate(p.likes,p.views),fmt:v=>v.toFixed(1)+'%'},
+    sr:{name:'Save rate',ic:'⌑',f:p=>rate(p.saves,p.views),fmt:v=>v.toFixed(1)+'%'},
+    shr:{name:'Share rate',ic:'↗',f:p=>rate(p.shares,p.views),fmt:v=>v.toFixed(2)+'%'}
   };
-  const median=a=>{ if(!a.length) return 0; const s=[...a].sort((x,y)=>x-y), m=s.length>>1; return s.length%2?s[m]:(s[m-1]+s[m])/2; };
+  const fmtM = (m,v) => v==null ? '—' : m.fmt(v);
+  const median=a=>{ a=a.filter(v=>v!=null); if(!a.length) return 0; const s=[...a].sort((x,y)=>x-y), m=s.length>>1; return s.length%2?s[m]:(s[m-1]+s[m])/2; };
   function peers(p){
-    const others=S.posts.filter(q=>q.niche && q.id!==p.id);
-    const same=others.filter(q=>q.type===p.type);
-    return same.length>=3 ? {list:same,what:'your '+(p.type==='video'?'videos':'carousels')} : {list:others,what:'your niche posts'};
+    const pl=platOf(p), others=S.posts.filter(q=>q.niche && q.id!==p.id && platOf(q)===pl);
+    const same=others.filter(q=>q.type===p.type), on=both()?' on '+PL[pl]:'';
+    return same.length>=3 ? {list:same,what:'your '+typeName(p).toLowerCase()+'s'+on} : {list:others,what:'your niche posts'+on};
   }
 
   // posts grid
   function renderPosts(){
-    const sort=$('p-sort').value, fmt=$('p-fmt').value, old=$('p-old').checked;
-    const list=S.posts.filter(p=>(old||p.niche)&&(!fmt||(fmt==='video'?p.type==='video':p.type!=='video')));
-    const key={date:p=>p.postedAt||'',views:p=>p.views||0,sr:M.sr.f,er:M.er.f}[sort];
+    const sort=$('p-sort').value, fmt=$('p-fmt').value, old=$('p-old').checked, pp=both()?$('p-plat').value:'';
+    const list=S.posts.filter(p=>(old||p.niche)&&(!fmt||(fmt==='video'?p.type==='video':p.type!=='video'))&&(!pp||platOf(p)===pp));
+    const key={date:p=>p.postedAt||'',views:p=>+p.views||0,sr:p=>M.sr.f(p)??-1,er:p=>M.er.f(p)??-1}[sort];
     list.sort((a,b)=>{ const x=key(a),y=key(b); return typeof x==='string'? y.localeCompare(x) : y-x; });
-    const typ=median(S.posts.filter(q=>q.niche).map(q=>q.views||0));
+    const typOf={}; for(const pl in PL) typOf[pl]=median(S.posts.filter(q=>q.niche&&platOf(q)===pl).map(M.views.f));
     $('pgrid').replaceChildren(...(list.length? list.map(p=>{
-      const img=safeImg(p.thumb), r=typ? (p.views||0)/typ : 0;
+      const img=safeImg(p.thumb), typ=typOf[platOf(p)], r=typ&&has(p.views)? p.views/typ : 0;
       return h('a',{class:'pcard',href:'#post-'+p.id},
         h('div',{class:'thumb'}, img? h('img',{src:img,alt:p.cover||'',loading:'lazy'}) : null,
           p.niche && r ? h('span',{class:'lvl'+(r<1?' down':''),text:(r>=1?'×'+r.toFixed(1):Math.round((r-1)*100)+'%')}) : null,
-          h('span',{class:'f',text:p.type==='video'?'▶ '+(p.durationSec?p.durationSec+'s':''):'▦ '+(p.slides||'')}), h('span',{class:'v',text:kfmt(p.views||0)+' views'})),
+          h('span',{class:'f',text:(both()?(platOf(p)==='instagram'?'IG ':'TT '):'')+(p.type==='video'?'▶ '+(p.durationSec?p.durationSec+'s':''):'▦ '+(p.slides||''))}), h('span',{class:'v',text:has(p.views)?kfmt(+p.views)+' views':kfmt(+p.likes||0)+' likes'})),
         h('b',{text:p.cover||''}), h('small',{text:(p.postedAt?fmtShort(p.postedAt):'')+(p.series?' · '+p.series:'')}));
     }) : [empty('No posts yet','Your posts show up here after the morning scan.')]));
   }
-  ['p-sort','p-fmt','p-old'].forEach(id=>$(id).addEventListener('change',renderPosts));
+  ['p-sort','p-fmt','p-old','p-plat'].forEach(id=>$(id).addEventListener('change',renderPosts));
 
   // caption check
-  const GENERIC=['fyp','fy','foryou','foryoupage','viral','virale','pourtoi','trending','xyzbca'];
+  const GENERIC=['fyp','fy','foryou','foryoupage','viral','virale','pourtoi','trending','xyzbca','explore','explorepage','instagood','reels','reelsinstagram','instadaily','likeforlikes','followforfollowback'];
   function captionCheck(p){
     const cap=(p.caption||'').trim(); const tags=p.hashtags||[];
     if(!cap && !tags.length) return null;
@@ -776,14 +797,15 @@ td img{width:34px;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:bl
       h('div',{class:'panel'},
         h('div',{class:'ahead'}, img? h('img',{src:img,alt:p.cover||''}) : h('div',{class:'mock'}), h('div',{style:'display:grid;gap:8px'},
           h('h2',{text:p.cover||''}),
-          h('div',{class:'facts'}, h('span',{text:p.postedAt?fmtDT(p.postedAt):''}), h('span',{text:p.type==='video'?(p.durationSec?p.durationSec+'s video':'Video'):(p.slides||'?')+'-slide carousel'}), p.series? h('span',{text:p.series}):null),
-          url? h('a',{href:url,target:'_blank',rel:'noopener',class:'btn ghost small',style:'justify-self:start',text:'Open on TikTok ↗'}):null)),
-        h('div',{class:'slist'}, h('div',{class:'hd'}, h('span',{text:'TikTok · '+(p.type==='video'?'Video':'Carousel')}), h('span',{text:p.updated?'as of '+fmtDay(p.updated):''})),
-          ...[['Views',p.views],['Likes',p.likes],['Comments',p.comments],['Shares',p.shares],['Saves',p.saves]].map(([k,v])=>h('div',{class:'r'}, h('span',{class:'muted',text:k}), h('b',{class:'tabnum',text:nf.format(v||0)}))),
-          h('div',{class:'r'}, h('span',{class:'muted',text:'Engagement'}), h('b',{class:'tabnum',text:M.er.fmt(M.er.f(p))})))),
+          h('div',{class:'facts'}, h('span',{text:p.postedAt?fmtDT(p.postedAt):''}), h('span',{text:p.type==='video'?(p.durationSec?p.durationSec+'s '+vidWord(platOf(p)).toLowerCase():vidWord(platOf(p))):p.type==='photo'?'Photo':(p.slides||'?')+'-slide carousel'}), p.series? h('span',{text:p.series}):null),
+          url? h('a',{href:url,target:'_blank',rel:'noopener',class:'btn ghost small',style:'justify-self:start',text:'Open on '+PL[platOf(p)]+' ↗'}):null)),
+        h('div',{class:'slist'}, h('div',{class:'hd'}, h('span',{text:PL[platOf(p)]+' · '+typeName(p)}), h('span',{text:p.updated?'as of '+fmtDay(p.updated):''})),
+          ...[['Views',p.views],['Likes',p.likes],['Comments',p.comments],['Shares',p.shares],['Saves',p.saves]].map(([k,v])=>h('div',{class:'r'}, h('span',{class:'muted',text:k}), h('b',{class:'tabnum',text:num(v)}))),
+          h('div',{class:'r'}, h('span',{class:'muted',text:'Engagement'}), h('b',{class:'tabnum',text:fmtM(M.er,M.er.f(p))})),
+          platOf(p)==='instagram' && (!has(p.saves)||!has(p.views)) ? h('p',{class:'muted',style:'font-size:12.5px;margin-top:6px',text:'Instagram keeps some numbers private. Send Claude a screenshot of this post\'s Insights to fill the “—”.'}) : null)),
       captionPanel(p), similarPanel(p));
     // right column: performance
-    const rows=Object.entries(M).map(([k,m])=>{
+    const rows=Object.entries(M).filter(([k,m])=>m.f(p)!=null).map(([k,m])=>{
       const v=m.f(p), t=median(pr.list.map(m.f)), max=Math.max(v,t)*1.25||1, r=t? v/t : 0;
       const dir= !t ? '' : r>=1.1?'up': r<=0.9?'down':'';
       const lab= !t ? '–' : r>=1 ? '×'+r.toFixed(1) : '−'+Math.round((1-r)*100)+'%';
@@ -792,16 +814,16 @@ td img{width:34px;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:bl
           h('div',{class:'track',title:'This post '+m.fmt(v)+', typical '+m.fmt(t)}, h('div',{class:'fill '+dir,style:'width:'+(v/max*100).toFixed(1)+'%'}), h('div',{class:'tick',style:'left:'+(t/max*100).toFixed(1)+'%'}))),
         h('span',{class:'delta '+dir,text:lab}));
     });
-    const niche=S.posts.filter(q=>q.niche&&q.postedAt).sort((a,b)=>a.postedAt.localeCompare(b.postedAt));
+    const niche=S.posts.filter(q=>q.niche&&q.postedAt&&platOf(q)===platOf(p)&&(has(q.views)||!has(p.views))).sort((a,b)=>a.postedAt.localeCompare(b.postedAt));
     const maxV=Math.max(1,...niche.map(q=>q.views||0)), typV=median(pr.list.map(M.views.f));
     const fewer=niche.filter(q=>q.id!==p.id && (q.views||0)<(p.views||0)).length, othersN=niche.filter(q=>q.id!==p.id).length;
     const dv = typV ? Math.round(((p.views||0)/typV-1)*100) : 0;
     const right=h('div',{style:'display:grid;gap:16px'},
-      h('div',{class:'panel'}, h('h3',{text:'Performance vs typical'}), h('div',{class:'perf'},rows),
+      h('div',{class:'panel'}, h('h3',{text:'Performance vs typical'}), rows.length? h('div',{class:'perf'},rows) : h('p',{class:'muted',text:'Instagram doesn\'t show views for this post. Send Claude a screenshot of its Insights and it will fill them in.'}),
         h('p',{class:'muted',style:'font-size:12.5px',text:'Bars show this post; the dark mark is your median for '+pr.what+' ('+pr.list.length+' posts).'})),
       h('div',{class:'panel'}, h('h3',{text:'Ranking'}),
         h('div',{class:'rank'}, ...niche.map(q=>h('a',{href:'#post-'+q.id,class:q.id===p.id?'me':null,style:'height:'+Math.max(3,(q.views||0)/maxV*100).toFixed(1)+'%',title:(q.cover||'')+' · '+nf.format(q.views||0)+' views','aria-label':(q.cover||'')+', '+nf.format(q.views||0)+' views'}))),
-        h('div',{class:'legend'}, h('span',null,h('i',{style:'background:var(--rose)'}),'This post'), h('span',null,h('i',{style:'background:var(--sage)'}),'Your other niche posts, oldest to newest')),
+        h('div',{class:'legend'}, h('span',null,h('i',{style:'background:var(--rose)'}),'This post'), h('span',null,h('i',{style:'background:var(--sage)'}),'Your other niche posts'+(both()?' on '+PL[platOf(p)]:'')+', oldest to newest')),
         h('div',{class:'big3'}, h('div',null,h('b',{class:'tabnum',text:kfmt(p.views||0)}),h('span',{text:'This post'})), h('div',null,h('b',{class:'tabnum',text:kfmt(Math.round(typV))}),h('span',{text:'Typical'})), h('div',null,h('b',{class:'tabnum',style:'color:'+(dv>=0?'var(--good)':'var(--bad)'),text:(dv>=0?'+':'')+dv+'%'}),h('span',{text:'vs typical'}))),
         p.niche ? h('p',{style:'font-size:14.5px',text:fewer===othersN ? `Your best niche post so far: it beat all ${othersN} others on views.` : fewer===0 ? `Your lowest-viewed niche post so far, out of ${othersN+1}.` : `Only ${fewer} of your other ${othersN} niche posts got fewer views.`}) : h('p',{class:'muted',style:'font-size:13.5px',text:'Posted before your niche, so it is compared with your niche posts for reference only.'})));
     box.replaceChildren(h('div',{class:'audit'}, left, right));
@@ -816,10 +838,10 @@ td img{width:34px;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:bl
       h('details',null, h('summary',{class:'muted',style:'font-size:13px;cursor:pointer',text:'Full caption'}), h('p',{class:'caption',style:'margin-top:8px',text:c.cap})));
   }
   function similarPanel(p){
-    const sim=S.posts.filter(q=>q.id!==p.id && q.niche && (p.series&&p.series!=='—'&&p.series!=='Single post' ? q.series===p.series : q.type===p.type)).sort((a,b)=>(b.views||0)-(a.views||0)).slice(0,3);
+    const sim=S.posts.filter(q=>q.id!==p.id && q.niche && platOf(q)===platOf(p) && (p.series&&p.series!=='—'&&p.series!=='Single post' ? q.series===p.series : q.type===p.type)).sort((a,b)=>(b.views||0)-(a.views||0)).slice(0,3);
     if(!sim.length) return null;
     return h('div',{class:'panel'}, h('h3',{text:'Similar posts'}), ...sim.map(q=>{ const img=safeImg(q.thumb);
-      return h('a',{class:'sim',href:'#post-'+q.id}, img? h('img',{src:img,alt:''}) : h('div',{class:'mock'}), h('div',null, h('b',{text:q.cover||''}), h('small',{text:nf.format(q.views||0)+' views · '+M.sr.fmt(M.sr.f(q))+' saves · '+(q.postedAt?fmtShort(q.postedAt):'')}))); }));
+      return h('a',{class:'sim',href:'#post-'+q.id}, img? h('img',{src:img,alt:''}) : h('div',{class:'mock'}), h('div',null, h('b',{text:q.cover||''}), h('small',{text:(has(q.views)?nf.format(+q.views)+' views':num(q.likes)+' likes')+' · '+fmtM(M.sr,M.sr.f(q))+' saves · '+(q.postedAt?fmtShort(q.postedAt):'')}))); }));
   }
 
   // winners
@@ -828,43 +850,46 @@ td img{width:34px;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:bl
     const handles=[...new Set(S.winners.map(w=>w.handle))].sort();
     fc.replaceChildren(h('option',{value:'',text:'All'}), ...handles.map(x=>h('option',{value:x,text:'@'+x})));
     fc.value = handles.includes(cur)?cur:'';
-    const ff=$('f-format').value;
-    const list = S.winners.filter(w=>(!fc.value||w.handle===fc.value)&&(!ff||w.format===ff)).sort((a,b)=>(b.x||0)-(a.x||0));
+    const ff=$('f-format').value, fp=both()?$('f-plat').value:'';
+    const list = S.winners.filter(w=>(!fc.value||w.handle===fc.value)&&(!ff||(ff==='video'?w.format==='video':w.format!=='video'))&&(!fp||platOf(w)===fp)).sort((a,b)=>(b.x||0)-(a.x||0));
     $('winners').replaceChildren(...(list.length ? list.map(w=>{
       const url=safeUrl(w.url), img=safeImg(w.thumb);
       return h('article',{class:'card'},
-        h('div',{class:'meta'}, h('span',{class:'tag'+(w.format==='video'?' butter':''),text:(w.format==='video'?'Video':'Carousel')+(w.durationSec?' · '+w.durationSec+'s':'')}), h('span',{class:'pill',text:'@'+w.handle})),
+        h('div',{class:'meta'}, h('span',{class:'tag'+(w.format==='video'?' butter':''),text:(w.format==='video'?vidWord(platOf(w)):w.format==='photo'?'Photo':'Carousel')+(w.durationSec?' · '+w.durationSec+'s':'')}), h('span',{class:'pill',text:'@'+w.handle}), both()? h('span',{class:'pill',text:PL[platOf(w)]}):null),
         img? h('div',{class:'thumb',style:'aspect-ratio:16/10'}, h('img',{src:img,alt:'',loading:'lazy'})) : null,
-        h('p',{class:'xbig tabnum'}, Math.round(w.x)+'×', h('small',{text:'their usual'})),
+        h('p',{class:'xbig tabnum'}, Math.round(w.x)+'×', h('small',{text:w.metric==='likes'?'their usual likes':'their usual'})),
         h('h3',{text:w.hook||w.caption||''}),
-        h('p',{class:'muted',style:'font-size:13.5px',text:[nf.format(w.views)+' views', w.saves!=null?nf.format(w.saves)+' saves':null, w.shares!=null?nf.format(w.shares)+' shares':null, w.postedAt?fmtShort(w.postedAt):null].filter(Boolean).join(' · ')}),
+        h('p',{class:'muted',style:'font-size:13.5px',text:[has(w.views)?nf.format(+w.views)+' views':null, has(w.likes)&&(!has(w.views)||w.metric==='likes')?nf.format(+w.likes)+' likes':null, w.saves!=null?nf.format(w.saves)+' saves':null, w.shares!=null?nf.format(w.shares)+' shares':null, w.postedAt?fmtShort(w.postedAt):null].filter(Boolean).join(' · ')}),
         w.lesson ? h('p',{class:'hand',style:'font-size:21px',text:w.lesson+' ✦'}) : null,
-        url ? h('a',{href:url,target:'_blank',rel:'noopener',class:'muted',style:'font-size:13px',text:'Watch the video ↗'}) : null);
+        url ? h('a',{href:url,target:'_blank',rel:'noopener',class:'muted',style:'font-size:13px',text:(w.format==='video'?'Watch it':'See it')+' on '+PL[platOf(w)]+' ↗'}) : null);
     }) : [empty('No winning videos yet','The morning scan adds them here.')]));
   }
-  $('f-creator').addEventListener('change',renderWinners); $('f-format').addEventListener('change',renderWinners);
+  $('f-creator').addEventListener('change',renderWinners); $('f-format').addEventListener('change',renderWinners); $('f-plat').addEventListener('change',renderWinners);
 
   // competitors
   function renderCreators(){
-    const list=[...S.creators].sort((a,b)=>(b.active?1:0)-(a.active?1:0) || (a.handle||'').localeCompare(b.handle||''));
+    const list=[...S.creators].sort((a,b)=>(b.active?1:0)-(a.active?1:0) || platOf(a).localeCompare(platOf(b)) || (a.handle||'').localeCompare(b.handle||''));
     $('creators').replaceChildren(...(list.length? list.map(c=>{
-      const cb=h('input',{type:'checkbox',id:'cr-'+c.handle}); cb.checked=!!c.active;
-      cb.addEventListener('change',async()=>{ if(!db){toast('Open this page signed in to claude.ai.');cb.checked=!cb.checked;return;} cb.disabled=true; try{ await db.doc('creators/'+c.handle).update({active:cb.checked}); }catch(e){ cb.checked=!cb.checked; toast('Not saved.'); } cb.disabled=false; });
+      const cb=h('input',{type:'checkbox',id:'cr-'+c.id}); cb.checked=!!c.active;
+      cb.addEventListener('change',async()=>{ if(!db){toast('Open this page signed in to claude.ai.');cb.checked=!cb.checked;return;} cb.disabled=true; try{ await db.doc('creators/'+c.id).update({active:cb.checked}); }catch(e){ cb.checked=!cb.checked; toast('Not saved.'); } cb.disabled=false; });
       return h('div',{class:'crow'},
-        h('div',null, h('a',{class:'h',href:'https://www.tiktok.com/@'+encodeURIComponent(c.handle),target:'_blank',rel:'noopener',text:'@'+c.handle}), c.suggested&&!c.active? h('span',{class:'pill warn',style:'margin-left:8px',text:'suggested'}):null, c.note? h('small',{class:'muted',style:'display:block;font-size:12.5px',text:c.note}):null),
+        h('div',null, h('a',{class:'h',href:profileUrl(platOf(c),c.handle||''),target:'_blank',rel:'noopener',text:'@'+c.handle}), both()? h('span',{class:'pill',style:'margin-left:8px',text:PL[platOf(c)]}):null, c.suggested&&!c.active? h('span',{class:'pill warn',style:'margin-left:8px',text:'suggested'}):null, c.note? h('small',{class:'muted',style:'display:block;font-size:12.5px',text:c.note}):null),
         h('span',{class:'hide-sm muted tabnum',text:c.followers? c.followers+' followers':'—'}),
         h('span',{class:'hide-sm muted tabnum',text:c.median? 'median '+nf.format(c.median):'to analyze'}),
         h('span',{class:'hide-sm muted',text:c.lastScanned? 'scanned '+fmtDay(c.lastScanned):'not scanned yet'}),
-        h('label',{class:'toggle',for:'cr-'+c.handle}, cb, 'watching'));
+        h('label',{class:'toggle',for:'cr-'+c.id}, cb, 'watching'));
     }) : [h('p',{class:'muted',style:'padding:16px',text:'No competitors yet.'})]));
   }
   $('add-form').addEventListener('submit', async e=>{
     e.preventDefault();
-    const raw=$('add-handle').value.trim().replace(/^@/,'').replace(/^https?:\/\/(www\.)?tiktok\.com\/@/,'').split(/[/?]/)[0].toLowerCase();
-    if(!/^[a-z0-9._]{2,24}$/.test(raw)){ toast('That TikTok handle doesn\'t look right.'); return; }
+    const typed=$('add-handle').value.trim();
+    const pl = /instagram\.com\//i.test(typed) ? 'instagram' : /tiktok\.com\//i.test(typed) ? 'tiktok' : (both() ? $('add-plat').value : platforms()[0]);
+    const raw=typed.replace(/^@/,'').replace(/^https?:\/\/(www\.)?(tiktok\.com\/@|instagram\.com\/)/i,'').split(/[/?]/)[0].replace(/^@/,'').toLowerCase();
+    if(!(pl==='instagram' ? /^[a-z0-9._]{1,30}$/ : /^[a-z0-9._]{2,24}$/).test(raw)){ toast('That '+PL[pl]+' handle doesn\'t look right.'); return; }
     if(!db){ toast('Open this page signed in to claude.ai.'); return; }
-    if(S.creators.some(c=>c.handle===raw)){ toast('@'+raw+' is already on the list.'); return; }
-    try{ await db.doc('creators/'+raw).set({handle:raw,active:true,addedAt:new Date().toISOString(),addedFrom:'page'}); $('add-handle').value=''; toast('@'+raw+' will be analyzed tomorrow morning ✦'); }
+    if(S.creators.some(c=>c.handle===raw && platOf(c)===pl)){ toast('@'+raw+' is already on the list.'); return; }
+    const doc = pl==='instagram' ? {handle:raw,platform:'instagram'} : {handle:raw};
+    try{ await db.doc('creators/'+(pl==='instagram'?'ig-':'')+raw).set(Object.assign(doc,{active:true,addedAt:new Date().toISOString(),addedFrom:'page'})); $('add-handle').value=''; toast('@'+raw+(both()?' ('+PL[pl]+')':'')+' will be analyzed tomorrow morning ✦'); }
     catch(err){ toast(err && err.code==='invalid_argument' ? 'Only the studio owner can add accounts.' : 'Not saved.'); }
   });
 
@@ -881,17 +906,24 @@ td img{width:34px;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:bl
   function renderStats(){
     const niche=S.posts.filter(p=>p.niche);
     if(niche.length){
-      const V=niche.reduce((a,p)=>a+p.views,0), Sv=niche.reduce((a,p)=>a+p.saves,0), C=niche.reduce((a,p)=>a+p.comments,0);
-      $('k-views').textContent=nf.format(Math.round(V/niche.length)); $('k-views-note').textContent=`Average over your ${niche.length} niche posts.`;
-      const ks=$('k-saves'); ks.textContent=(Sv/V*100).toFixed(1); ks.append(h('small',{text:'%'}));
+      const nv=niche.filter(p=>has(p.views)), ns=nv.filter(p=>has(p.saves));
+      const V=nv.reduce((a,p)=>a+(+p.views),0), Vs=ns.reduce((a,p)=>a+(+p.views),0), Sv=ns.reduce((a,p)=>a+(+p.saves),0), C=niche.reduce((a,p)=>a+(+p.comments||0),0);
+      $('k-views').textContent=nv.length? nf.format(Math.round(V/nv.length)) : '–'; $('k-views-note').textContent=`Average over your ${nv.length} niche posts`+(nv.length<niche.length?' with public views.':'.');
+      const ks=$('k-saves'); if(Vs){ ks.textContent=(Sv/Vs*100).toFixed(1); ks.append(h('small',{text:'%'})); } else ks.textContent='–';
+      $('k-saves-note').textContent = ns.length<nv.length ? `Saves per 100 views, on ${ns.length} posts. Instagram keeps saves private: send Claude your Insights to add them.` : 'Saves per 100 views.';
       $('k-comments').textContent=nf.format(C); $('k-comments-note').textContent = C? `On ${niche.length} posts. Keep asking questions.` : `On ${niche.length} posts. End every caption with a question.`;
     }
     const snaps=[...S.snaps].sort((a,b)=>b.date.localeCompare(a.date));
-    if(snaps[0]){ $('k-followers').textContent=nf.format(snaps[0].followers); const p=snaps[1];
-      $('k-followers-note').textContent = p ? `${snaps[0].followers-p.followers>=0?'+':''}${snaps[0].followers-p.followers} since ${fmtDay(p.date)}. ${nf.format(snaps[0].totalLikes)} likes in total.` : `${nf.format(snaps[0].totalLikes)} likes in total. Starting point.`; }
+    // a snapshot holds TikTok numbers at the top level and Instagram numbers under "ig"
+    const fol = s => { const pl=platforms(); return (pl.includes('tiktok')&&has(s.followers)?+s.followers:0) + (pl.includes('instagram')&&s.ig&&has(s.ig.followers)?+s.ig.followers:0); };
+    if(snaps[0]){ const now=fol(snaps[0]), p=snaps[1], d=p? now-fol(p) : 0;
+      $('k-followers').textContent=nf.format(now);
+      const split = both() ? `TikTok ${num(snaps[0].followers)} · Instagram ${num(snaps[0].ig&&snaps[0].ig.followers)}. ` : '';
+      const likes = platforms().includes('tiktok') && has(snaps[0].totalLikes) ? `${nf.format(snaps[0].totalLikes)} TikTok likes in total.` : '';
+      $('k-followers-note').textContent = split + (p ? `${d>=0?'+':''}${d} since ${fmtDay(p.date)}. ` : 'Starting point. ') + likes; }
     const rows=[...S.posts].filter(p=>p.postedAt).sort((a,b)=>b.postedAt.localeCompare(a.postedAt));
     $('tbody').replaceChildren(...(rows.length? rows.map(p=>{ const img=safeImg(p.thumb);
-      return h('tr',{class:p.niche?null:'old'}, h('td',null, img? h('img',{src:img,alt:'',loading:'lazy'}):null), h('td',{text:fmtDT(p.postedAt)}), h('td',null, h('a',{href:'#post-'+p.id,text:p.cover||''}), h('small',{text:p.series})), ...[p.views,p.likes,p.comments,p.shares,p.saves].map(v=>h('td',{class:'n',text:nf.format(v||0)})), h('td',{class:'n',text:M.sr.fmt(M.sr.f(p))}));
+      return h('tr',{class:p.niche?null:'old'}, h('td',null, img? h('img',{src:img,alt:'',loading:'lazy'}):null), h('td',{text:fmtDT(p.postedAt)}), h('td',null, h('a',{href:'#post-'+p.id,text:p.cover||''}), h('small',{text:[both()?PL[platOf(p)]:null,p.series].filter(Boolean).join(' · ')})), ...[p.views,p.likes,p.comments,p.shares,p.saves].map(v=>h('td',{class:'n',text:num(v)})), h('td',{class:'n',text:fmtM(M.sr,M.sr.f(p))}));
     }) : [h('tr',null,h('td',{colspan:'9',class:'muted',text:'No posts saved yet.'}))]));
     const r=S.report;
     if(r){ const col=(title,cls,items)=>h('div',{class:'panel'}, h('span',{class:'pill '+cls,text:title}), h('ul',null,(items||[]).map(t=>h('li',null,h('span',{text:t})))));
@@ -905,7 +937,7 @@ td img{width:34px;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:bl
   function renderMilestone(){
     const svg=$('chart-total'); if($('v-stats').hidden) return;
     svg.replaceChildren();
-    const ps=[...S.posts].filter(p=>p.postedAt).sort((a,b)=>a.postedAt.localeCompare(b.postedAt));
+    const ps=[...S.posts].filter(p=>p.postedAt&&has(p.views)).sort((a,b)=>a.postedAt.localeCompare(b.postedAt));
     if(!ps.length){ $('k-total-note').textContent='No posts saved yet.'; return; }
     const GOALS=[10000,25000,50000,100000,250000,500000,1000000], DAY=864e5, kf=v=>nf.format(v/1000)+'K', fd=d=>fmtShort(d);
     let slot=1, cum=0; const pts=[{s:0,v:0}], gaps=[], crosses=[];
@@ -942,12 +974,12 @@ td img{width:34px;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:bl
     renderMilestone();
     const svg=$('chart'), st=$('chart-state'); if($('v-stats').hidden) return;
     svg.replaceChildren();
-    const data=S.posts.filter(p=>p.niche).sort((a,b)=>a.postedAt.localeCompare(b.postedAt)).slice(-14).map(p=>Object.assign({},p,{sr:pct(p.saves,p.views)}));
+    const data=S.posts.filter(p=>p.niche&&p.postedAt&&has(p.views)).sort((a,b)=>a.postedAt.localeCompare(b.postedAt)).slice(-14).map(p=>Object.assign({},p,{views:+p.views,sr:M.sr.f(p)}));
     if(!data.length){ st.hidden=false; st.textContent='No niche posts saved yet.'; return; } st.hidden=true;
     const W=Math.max(560,data.length*92+80),H=300,L=48,R=48,T=18,B=52;
     svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.setAttribute('width',W); svg.style.minWidth='100%';
     const maxV=Math.max(...data.map(d=>d.views)), step=maxV>4000?2000:maxV>2000?1000:500, top=Math.ceil(maxV/step)*step||step;
-    const maxS=Math.max(4,Math.ceil(Math.max(...data.map(d=>d.sr))));
+    const maxS=Math.max(4,Math.ceil(Math.max(0,...data.map(d=>d.sr||0))));
     const y=v=>T+(H-T-B)*(1-v/top), ys=s=>T+(H-T-B)*(1-s/maxS), bw=(W-L-R)/data.length;
     for(let v=0;v<=top;v+=step){ svg.append(sv('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:'var(--rule)'})); svg.append(sv('text',{x:L-8,y:y(v)+4,'text-anchor':'end','font-size':11},nf.format(v))); }
     const sStep=Math.max(1,Math.round(maxS/4)); for(let s=0;s<=maxS;s+=sStep) svg.append(sv('text',{x:W-R+8,y:ys(s)+4,'font-size':11},s+'%'));
@@ -955,11 +987,11 @@ td img{width:34px;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:bl
     const pts=[];
     data.forEach((d,i)=>{ const cx=L+bw*i+bw/2, w=Math.min(46,bw*.56);
       const a=sv('a',{href:'#post-'+d.id});
-      const r=sv('rect',{x:cx-w/2,y:y(d.views),width:w,height:Math.max(1,y(0)-y(d.views)),rx:8,fill:seriesColor(d.series)}); r.append(sv('title',{},`${d.cover}: ${nf.format(d.views)} views, ${d.sr.toFixed(1)}% saves`)); a.append(r); svg.append(a);
+      const r=sv('rect',{x:cx-w/2,y:y(d.views),width:w,height:Math.max(1,y(0)-y(d.views)),rx:8,fill:seriesColor(d.series)}); r.append(sv('title',{},`${both()?PL[platOf(d)]+' · ':''}${d.cover}: ${nf.format(d.views)} views`+(d.sr!=null?`, ${d.sr.toFixed(1)}% saves`:''))); a.append(r); svg.append(a);
       svg.append(sv('text',{x:cx,y:y(d.views)-7,'text-anchor':'middle','font-size':11,style:'fill:var(--ink)'},nf.format(d.views)));
       svg.append(sv('text',{x:cx,y:H-B+18,'text-anchor':'middle','font-size':11},fmtShort(d.postedAt)));
       const mc=Math.max(6,Math.floor(bw/6.2)), c=d.cover||''; svg.append(sv('text',{x:cx,y:H-B+33,'text-anchor':'middle','font-size':9.5},c.length>mc?c.slice(0,mc-1).trim()+'…':c));
-      pts.push([cx,ys(d.sr)]); });
+      if(d.sr!=null) pts.push([cx,ys(d.sr)]); });
     svg.append(sv('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:'var(--ink)','stroke-width':1.5,'stroke-dasharray':'4 4',opacity:.6}));
     pts.forEach((p,i)=>svg.append(sv('circle',{cx:p[0],cy:p[1],r:i===pts.length-1?6:4.5,fill:'var(--ink)',stroke:'#fff','stroke-width':2})));
   }

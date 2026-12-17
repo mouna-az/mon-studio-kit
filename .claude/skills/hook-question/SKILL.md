@@ -1,6 +1,6 @@
 ---
 name: hook-question
-description: Write a TikTok hook as an open question that makes the viewer need the answer, which the video then gives. Use every time a hook is written (Mon Studio ideas, video scripts, carousel covers), or when they say "hook", "write my hook", "find a question".
+description: Write a TikTok or Instagram Reel hook as an open question that makes the viewer need the answer, which the video then gives. Use every time a hook is written (Mon Studio ideas, video scripts, carousel covers), or when they say "hook", "write my hook", "find a question".
 ---
 
 # Hook = an open question
