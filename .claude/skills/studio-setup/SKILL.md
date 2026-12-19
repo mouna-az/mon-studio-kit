@@ -48,7 +48,7 @@ Wait for the answers. Fill gaps with sensible defaults (studio name "Mon Studio"
 3. `read_declaration` on the new slug, then `declare_capabilities` with
    `{"db":{"rules":[{"path":"","read":"view","write":"owner"}]},"assets":{}}`
    - `db`: their data, owner-only writes (only they can change it, even if they share the link).
-   - `assets`: the post covers shown in Posts, Calendar and Post audit.
+   - `assets`: the post covers shown in Posts, Calendar and Post audit, and the covers they add to planned ideas for **Plan my week**.
    The publish result may warn that the page uses `db` without declaring it: that's expected, this kit's page needs it and the person asked for their studio, so declare it.
 4. Save to `studio/config.json`: `slug`, `url`, `handle`, `createdAt`.
 
@@ -88,7 +88,7 @@ Then tell them in plain words: "Every morning at 7:00 your studio fills itself, 
 ## 8. How to use it (short message to end)
 - **Today's ideas**: 5 ideas a day. "Approve this idea" sends it to your Pipeline. "Not for me" + a reason, and I stop suggesting that kind of idea.
 - **Pipeline**: pick a day and a time on an approved idea and it shows up in the **Calendar**. Click "Posted ✓" once it's live.
-- **Calendar**: your month at a glance, with your real posts (and their covers) and your planned ideas. Overdue ones are flagged.
+- **Calendar**: your month at a glance, with your real posts (and their covers) and your planned ideas. Overdue ones are flagged. **▶ Plan my week** plays your week as a little animation to screen-record (open a planned idea and tap **Add a cover** to give it a picture).
 - **Posts**: every post with its cover. Open one to see how it did vs your typical post, and a caption check (call to action, opening line, comment question, hashtags).
 - **Competitors**: add a TikTok or Instagram handle (or paste a profile link), it gets studied at the next update.
 - **Instagram numbers**: Instagram keeps saves and the views of photos and carousels private (Insights need a free Creator or Business account). Send me a screenshot of a post's Insights and I'll fill them in.

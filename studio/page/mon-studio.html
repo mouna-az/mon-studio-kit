@@ -258,6 +258,63 @@ td img{width:34px;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:bl
 .v-adapt{background:rgba(233,190,69,.25);color:var(--warn)}
 .v-skip{background:rgba(229,141,166,.2);color:var(--bad)}
 
+/* plan-my-week replay: places the week's planned posts one by one, for screen recording */
+.ihead .cov{width:86px;aspect-ratio:9/16;object-fit:cover;border-radius:12px;display:block}
+.rp{position:fixed;inset:0;left:var(--rp-left,0px);right:var(--rp-right,0px);z-index:50;background:var(--cream);display:grid;place-items:center;overflow:hidden}
+.rp[hidden]{display:none}
+.rp:not(.f916){place-items:start stretch;overflow-y:auto;padding:20px 0 48px}
+.rp:not(.f916) .rp-stage{width:100%}
+.rp-ctl{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;z-index:5;transition:opacity .4s}
+.rp.playing .rp-ctl{opacity:0}
+.rp.playing .rp-ctl:hover,.rp-ctl:focus-within{opacity:1}
+.rp-stage{container-type:inline-size;position:relative;width:min(1180px,calc(var(--rp-w,100vw) * .94),calc((100vh - 120px) * 1.05));display:grid;gap:14px;align-content:center}
+.rp.f916 .rp-stage{width:min(var(--rp-w,100vw),calc(100vh * 9 / 16));height:min(100vh,calc(var(--rp-w,100vw) * 16 / 9));padding:9cqw 1.8cqw 7cqw;gap:5cqw;background:var(--cream);box-shadow:0 0 0 1px var(--rule)}
+.rp-title,.rp-big,.rp-cta{display:none}
+.rp.f916 .rp-title,.rp.f916 .rp-big{display:block}
+.rp-title{text-align:center;font-family:var(--serif);font-style:italic;font-weight:400;font-size:9.4cqw;line-height:1;color:var(--khaki);letter-spacing:-.01em}
+.rp-title span{display:block;font-family:var(--sans);font-style:normal;font-weight:700;font-size:.66em;letter-spacing:-.03em;margin-bottom:.12em}
+.rp-big{text-align:center;font-family:var(--mono);font-size:3.6cqw;color:var(--muted)}
+.rp-big b{font-family:var(--sans);font-size:1.5em;color:var(--ink)}
+.rp-cta{justify-self:center;background:#fff;border-radius:999px;padding:2cqw 5cqw;font-weight:700;font-size:4cqw;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
+.rp.f916 .rp-cta:not(:empty){display:block}
+.rp-cta.on{opacity:1;transform:none}
+.rp-end{text-align:center;font-size:clamp(22px,2.6cqw,40px);opacity:0;transform:translateY(6px) rotate(-1.5deg);transition:opacity .5s,transform .5s}
+.rp.f916 .rp-end{font-size:7cqw}
+.rp-end.on{opacity:1;transform:rotate(-1.5deg)}
+.rp-board{container-type:inline-size;position:relative;background:#fff;border:1px solid var(--rule);border-radius:22px;box-shadow:var(--shadow);padding:2cqw;display:grid;gap:1.6cqw}
+.rp-top{display:flex;align-items:flex-end;gap:1.4cqw;flex-wrap:wrap}
+.rp-top .cr{font-family:var(--mono);font-size:1.25cqw;color:var(--muted);width:100%}
+.rp-top b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:3.4cqw;line-height:1}
+.rp-top .sub{font-size:1.4cqw;color:var(--muted);padding-bottom:.3cqw}
+.rp-count{margin-left:auto;font-family:var(--mono);font-size:1.4cqw;background:var(--butter);color:var(--khaki);border-radius:999px;padding:.4cqw 1.3cqw;white-space:nowrap}
+.rp-count.bump{animation:rp-bump .3s ease-out}
+@keyframes rp-bump{40%{transform:scale(1.12)}}
+.rp-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1cqw}
+.rp-day{border-radius:1.4cqw;padding:.8cqw;display:grid;gap:.9cqw;align-content:start;background:var(--bg);transition:background .25s,box-shadow .25s}
+.rp-day.on{background:#FCEDC2;box-shadow:inset 0 0 0 .22cqw var(--honey)}
+.rp-dh{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:1.3cqw;color:var(--muted)}
+.rp-dh b{font-family:var(--sans);font-size:1.6cqw;color:var(--ink)}
+.rp-cell{display:grid;gap:.35cqw}
+.rp-t{font-family:var(--mono);font-size:1.15cqw;color:var(--muted)}
+.rp-slot{position:relative;aspect-ratio:3/4;border:.16cqw dashed var(--rule);border-radius:1cqw}
+.rp-slot.k-video{aspect-ratio:9/16}
+.rp-slot.ping::after{content:"";position:absolute;inset:-.5cqw;border-radius:1.4cqw;border:.3cqw solid var(--rose);animation:rp-ping .6s ease-out forwards;pointer-events:none}
+@keyframes rp-ping{from{opacity:.9;transform:scale(.92)}to{opacity:0;transform:scale(1.12)}}
+.rp-card{position:absolute;inset:-.16cqw;border-radius:1cqw;overflow:hidden;background:#fff;box-shadow:0 .5cqw 1.3cqw rgba(69,75,46,.2);opacity:0}
+.rp-card img{width:100%;height:100%;object-fit:cover;display:block}
+.rp-card .mock{height:100%;aspect-ratio:auto;border-radius:0;font-size:1.2cqw}
+.rp-card .mock small{font-size:.8cqw}
+.rp-card .fx{position:absolute;left:.5cqw;bottom:.5cqw;font-family:var(--mono);font-size:1cqw;line-height:1.5;border-radius:.5cqw;padding:0 .6cqw;color:var(--khaki);background:var(--blush)}
+.rp-card .fx.reel{background:var(--khaki);color:var(--cream)}
+.rp-card.in{opacity:1;animation:rp-pop .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes rp-pop{from{opacity:0;transform:translateY(-2.6cqw) scale(.7) rotate(-5deg)}to{opacity:1;transform:none}}
+.rp-leg{display:flex;flex-wrap:wrap;gap:.6cqw 2cqw;font-size:1.3cqw;color:var(--muted)}
+.rp-leg span{display:inline-flex;align-items:center;gap:.6cqw}
+.rp-leg i{width:1.2cqw;height:1.2cqw;border-radius:.3cqw;display:inline-block;background:var(--blush)}
+.rp.f916 .rp-board{border-radius:3cqw;padding:2.2cqw 1.4cqw;gap:1.8cqw}
+.rp.f916 .rp-days{gap:.8cqw}
+@media (prefers-reduced-motion:reduce){.rp-card{opacity:1}}
+
 /* dialog */
 .overlay{position:fixed;inset:0;background:rgba(69,75,46,.35);display:grid;place-items:center;padding:20px;z-index:30}
 .overlay[hidden]{display:none}
@@ -332,6 +389,7 @@ td img{width:34px;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:bl
         <b id="cal-label" style="font-family:var(--serif);font-style:italic;font-weight:400;font-size:24px"></b>
         <button class="btn ghost small" id="cal-next" type="button" aria-label="Next">›</button>
         <button class="btn ghost small" id="cal-today" type="button">Today</button>
+        <button class="btn small" id="cal-replay" type="button">▶ Plan my week</button>
         <span class="grow"></span>
         <label class="label" for="cal-fmt">Format</label>
         <select id="cal-fmt"><option value="">All formats</option><option value="video">Video / Reel</option><option value="carousel">Carousel / Photo</option></select>
@@ -421,13 +479,27 @@ td img{width:34px;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:bl
 </div>
 <div class="overlay" id="overlay" hidden><div class="box" role="dialog" aria-modal="true" aria-label="Idea"><button class="btn ghost small x" id="ov-close" type="button">Close</button><div id="ov-body"></div></div></div>
 <div class="toast" id="toast" hidden></div>
+<div class="rp" id="rp" hidden role="dialog" aria-modal="false" aria-label="Plan my week replay">
+  <div class="rp-ctl"><button class="btn small" id="rp-again" type="button">↻ Replay</button><button class="btn ghost small" id="rp-916" type="button" aria-pressed="false">9:16 frame</button><button class="btn ghost small" id="rp-close" type="button">Close</button></div>
+  <div class="rp-stage">
+    <h1 class="rp-title"><span>This is how I plan</span>my whole week with Claude</h1>
+    <p class="rp-big" id="rp-big"></p>
+    <div class="rp-board" id="rp-board">
+      <div class="rp-top"><span class="cr" id="rp-crumb"></span><b id="rp-week"></b><span class="sub" id="rp-sub">reels · carousels</span><span class="rp-count" id="rp-count"></span></div>
+      <div class="rp-days" id="rp-days"></div>
+      <div class="rp-leg" id="rp-leg"></div>
+    </div>
+    <p class="hand rp-end" id="rp-end">my whole week, planned <span class="spark">✦</span></p>
+    <p class="rp-cta" id="rp-cta"></p>
+  </div>
+</div>
 
 <script>
 {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* Everything personal comes from the db doc meta/config (written by the studio-setup skill):
      {platforms:["tiktok","instagram"], handle (TikTok), igHandle (Instagram), studioName, timezone, niche, topics[], series:[{name,color}],
-      slots:["18:00"], extraSlots:{"6":["10:00"]} (0 = Monday), refreshHour:7, colors:{"--rose":"#..."}} */
+      slots:["18:00"], extraSlots:{"6":["10:00"]} (0 = Monday), refreshHour:7, colors:{"--rose":"#..."}, replayCta:"optional end text of the 9:16 Plan my week"} */
   const DEFAULT = {platforms:null, handle:'', igHandle:'', studioName:'Mon Studio', timezone:null, series:[], slots:['18:00'], extraSlots:{}, refreshHour:7, colors:{}};
   let CFG = Object.assign({}, DEFAULT);
   try{ const c = localStorage.getItem('monstudio-cfg'); if(c) CFG = Object.assign({}, DEFAULT, JSON.parse(c)); }catch(e){}
@@ -516,6 +588,7 @@ td img{width:34px;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:bl
   function route(){
     let r=(location.hash||'').slice(1); r=OLD[r]||r;
     if(r.startsWith('post-')){ auditId=r.slice(5); r='audit'; }
+    if(r==='replay' || r==='replay-916'){ openReplay(r==='replay-916'); r='calendar'; } else if(!rp.hidden) hideReplay();
     if(!ROUTES[r]) r='ideas';
     const changed = r!==curRoute; curRoute=r;
     document.querySelectorAll('.view').forEach(v=>v.hidden = v.dataset.v!==r);
@@ -556,7 +629,7 @@ td img{width:34px;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:bl
       h('div',{class:'meta'}, h('span',{class:'tag'+(it.format==='video'?' butter':''),text:fmt}), both()&&ip? h('span',{class:'pill',text:ip}):null, it.series? h('span',{class:'pill',text:it.series}):null,
         it.plannedDate && (it.status==='planifie'||it.status==='publie') ? h('span',{class:'pill '+(it.status==='publie'?'good':it.plannedDate<todayStr?'bad':'warn'),text:(it.status==='publie'?'Posted ':'Planned ')+fmtDay(it.plannedDate)+(it.plannedSlot?' · '+it.plannedSlot:'')}) : null,
         it.status==='pas_pour_moi' && it.reason ? h('span',{class:'pill bad',text:it.reason}):null),
-      h('div',{class:'ihead'}, mock(it), h('div',{style:'display:grid;gap:8px'}, h('h3',{text:it.title||'Idea'}), h('p',{class:'idea-hook',text:it.hook||''}))),
+      h('div',{class:'ihead'}, ideaCover(it)? h('img',{class:'cov',src:ideaCover(it),alt:''}) : mock(it), h('div',{style:'display:grid;gap:8px'}, h('h3',{text:it.title||'Idea'}), h('p',{class:'idea-hook',text:it.hook||''}))),
       (it.altHooks&&it.altHooks.length) ? h('div',{class:'alts'}, it.altHooks.map(a=>h('span',{text:a}))) : null,
       (it.script&&it.script.length) ? h('div',{class:'kv'}, h('span',{class:'label',text:'Script'}), h('ol',{class:'script'}, it.script.map(l=>h('li',{text:l})))) : null,
       it.onScreen ? h('div',{class:'kv'}, h('span',{class:'label',text:'On-screen text'}), h('span',{text:it.onScreen})) : null,
@@ -595,6 +668,7 @@ td img{width:34px;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:bl
       actions.append(back);
     }
     card.append(actions);
+    if(mode==='valide' || mode==='planifie' || mode==='publie') card.append(coverBtns(it));
     return card;
   }
   function inspLine(it, w){
@@ -637,7 +711,7 @@ td img{width:34px;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:bl
     return items.sort((a,b)=>a.t.localeCompare(b.t));
   }
   function evBtn(x){
-    const g = x.fmt==='video'?'▶':'▦', img = x.post && safeImg(x.post.thumb);
+    const g = x.fmt==='video'?'▶':'▦', img = x.post ? safeImg(x.post.thumb) : ideaCover(x.idea);
     const kids=[img? h('img',{src:img,alt:'',loading:'lazy'}) : h('span',{class:'g',text:g}), h('span',{class:'tx',text:x.text||''})];
     if(x.post) return h('a',{class:'ev posted',href:'#post-'+x.post.id,title:x.text}, ...kids);
     return h('button',{class:'ev '+x.kind,type:'button',title:x.text,onclick:()=>openIdea(x.idea)}, ...kids);
@@ -699,7 +773,7 @@ td img{width:34px;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:bl
 
   // pipeline
   function kcard(it){
-    const p = it.postId && postById(it.postId), img = p && safeImg(p.thumb);
+    const img = ideaCover(it);
     const sub = it.plannedDate ? fmtDay(it.plannedDate)+(it.plannedSlot?' · '+it.plannedSlot:'') : (it.format==='video'?vidWord(it.platform):'Carousel')+(both()&&PL[it.platform]?' · '+PL[it.platform]:'')+(it.series?' · '+it.series:'');
     return h('button',{class:'kcard',type:'button',onclick:()=>openIdea(it)}, img? h('img',{src:img,alt:''}) : mock(it), h('div',null, h('b',{text:it.title||it.hook||'Idea'}), h('span',{text:sub})));
   }
@@ -1004,6 +1078,137 @@ td img{width:34px;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:bl
     $('side-status').textContent = (when? 'Last scan: '+when+'. ' : '') + 'Next: every morning at '+atHour()+'.' + (m.error? ' ⚠ '+m.error : '');
   }
 
+  // covers for planned ideas: the person adds their own image (a screenshot, a first frame…)
+  let assets = null;
+  const ideaCover = it => { if(!it) return null; const c=safeImg(it.cover); if(c) return c; const p=it.postId && postById(it.postId); return p ? safeImg(p.thumb) : null; };
+  async function shrink(file){
+    try{
+      const bm = await createImageBitmap(file), k = Math.min(1, 720/Math.max(bm.width,bm.height));
+      const c = document.createElement('canvas'); c.width=Math.round(bm.width*k); c.height=Math.round(bm.height*k);
+      c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+      const b = await new Promise(r=>c.toBlob(r,'image/jpeg',.86)); return b || file;
+    }catch(e){ return file; }
+  }
+  function coverBtns(it){
+    if(!assets) return null;
+    const label = it.cover ? 'Change cover' : 'Add a cover';
+    const inp = h('input',{type:'file',accept:'image/*',hidden:true});
+    const add = h('button',{class:'btn ghost small',type:'button',text:label,onclick:()=>inp.click()});
+    inp.addEventListener('change', async()=>{
+      const f = inp.files && inp.files[0]; if(!f) return;
+      if(!/^image\//.test(f.type)){ toast('Pick an image (JPG or PNG).'); return; }
+      add.disabled=true; add.textContent='Uploading…';
+      try{
+        const up = await assets.upload(await shrink(f));
+        if(await writeIdea(it.id,{cover:'/_blob/'+up.id, coverId:up.id})){ toast('Cover added ✦'); closeOv(); }
+      }catch(e){ toast(e && e.code==='unsupported_type' && e.message ? e.message : 'Upload failed. Try another image.'); }
+      add.disabled=false; add.textContent=label; inp.value='';
+    });
+    const row = h('div',{class:'actions'}, add, inp);
+    if(it.cover){ const rm=h('button',{class:'btn ghost small',type:'button',text:'Remove cover'}); rm.addEventListener('click',async()=>{ if(await writeIdea(it.id,{cover:null,coverId:null},[rm])) closeOv(); }); row.append(rm); }
+    row.append(h('span',{class:'muted',style:'font-size:12.5px;align-self:center',text:'Shown in Plan my week.'}));
+    return row;
+  }
+
+  // plan-my-week replay: places the week's planned (and posted) posts one by one, for screen recording
+  const rp=$('rp'); let rpRun=0, rpReady=false, rpPending=false;
+  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+  const mins=s=>(+String(s).slice(0,2))*60+(+String(s).slice(3,5)||0);
+  function rpItems(ws){
+    const we=addDays(ws,6), its=[], taken=new Set();
+    const wdOf=d=>(new Date(d+'T12:00:00Z').getUTCDay()+6)%7;
+    S.ideas.filter(i=>i.plannedDate>=ws && i.plannedDate<=we && (i.status==='planifie'||i.status==='publie') && i.format!=='email')
+      .sort((a,b)=>(a.plannedSlot||'').localeCompare(b.plannedSlot||''))
+      .forEach(i=>{
+        const sl=i.plannedSlot||slotsFor(wdOf(i.plannedDate))[0], key=i.plannedDate+'|'+sl;
+        if(taken.has(key)) return; taken.add(key);
+        its.push({d:i.plannedDate,slot:sl,title:i.title||i.hook||'',series:i.series||'',thumb:ideaCover(i),fmt:i.format==='video'?'video':'carousel',pl:i.platform,idea:i});
+      });
+    const linked=new Set(S.ideas.map(i=>i.postId).filter(Boolean));
+    S.posts.filter(p=>p.postedAt && !linked.has(p.id)).forEach(p=>{
+      const d=postDay(p); if(d<ws || d>we) return;
+      const hm=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(p.postedAt));
+      const free=slotsFor(wdOf(d)).filter(s=>!taken.has(d+'|'+s)); if(!free.length) return;
+      const sl=free.sort((a,b)=>Math.abs(mins(a)-mins(hm))-Math.abs(mins(b)-mins(hm)))[0]; taken.add(d+'|'+sl);
+      its.push({d,slot:sl,title:p.cover||'',series:p.series||'',thumb:safeImg(p.thumb),fmt:p.type==='video'?'video':'carousel',pl:platOf(p)});
+    });
+    return its;
+  }
+  const isSeries = name => (CFG.series||[]).some(x=>x.name===name);
+  function rpBuild(ws){
+    const its=rpItems(ws), kind={};
+    let slots=[...new Set(its.map(x=>x.slot))].sort(); if(!slots.length) slots=allSlots();
+    slots.forEach(sl=>{ kind[sl] = its.some(y=>y.slot===sl && y.fmt==='video') ? 'video' : 'carousel'; });
+    const wk=fmtDay(ws).split(', ')[1], order=[];
+    $('rp-week').textContent='Week of '+wk;
+    $('rp-crumb').textContent='schedule / week-'+wk.toLowerCase().replace(' ','-');
+    const vw = platforms().length===1 && platforms()[0]==='instagram' ? 'reels' : platforms().length>1 ? 'videos · reels' : 'videos';
+    $('rp-sub').textContent=vw+' · carousels';
+    const days=$('rp-days'); days.replaceChildren();
+    for(let i=0;i<7;i++){
+      const d=addDays(ws,i), col=h('div',{class:'rp-day'}, h('div',{class:'rp-dh'}, h('b',{text:fmtDay(d).split(',')[0]}), h('span',{text:String(+d.slice(8))})));
+      slots.forEach(sl=>{
+        const x=its.find(y=>y.d===d && y.slot===sl), slot=h('div',{class:'rp-slot k-'+kind[sl]});
+        col.append(h('div',{class:'rp-cell'}, h('span',{class:'rp-t',text:sl}), slot));
+        if(!x) return;
+        const vid=x.fmt==='video';
+        const fx=h('span',{class:'fx'+(vid?' reel':''),text:vid?'▶ '+(x.pl==='instagram'?'Reel':'Video'):'Carousel'});
+        if(!vid && isSeries(x.series)) fx.style.background=seriesColor(x.series);
+        const card=h('div',{class:'rp-card',title:x.title}, x.thumb? h('img',{src:x.thumb,alt:x.title}) : mock(x.idea||{format:x.fmt,title:x.title,platform:x.pl}), fx);
+        slot.append(card); order.push({col,slot,card});
+      });
+      days.append(col);
+    }
+    const ser=[...new Set(its.filter(x=>x.fmt!=='video' && isSeries(x.series)).map(x=>x.series))];
+    $('rp-leg').replaceChildren(h('span',{text:slots.join('  ·  ')}), ...ser.map(s=>h('span',null, h('i',{style:'background:'+seriesColor(s)}), s)));
+    $('rp-cta').textContent = typeof CFG.replayCta==='string' ? CFG.replayCta.slice(0,60) : '';
+    return order;
+  }
+  async function rpPlay(){
+    const run=++rpRun, order=rpBuild(weekStart), n=order.length, cnt=$('rp-count');
+    const show=v=>{ cnt.textContent = n ? v+' of '+n+' placed'+(v===n?' ✦':'') : 'Nothing planned this week yet'; $('rp-big').replaceChildren(h('b',{text:String(v)}),' / '+n+' posts placed'); };
+    show(0); $('rp-end').classList.remove('on'); $('rp-cta').classList.remove('on');
+    await Promise.all(order.map(o=>{ const im=o.card.querySelector('img'); return im ? im.decode().catch(()=>{}) : null; }));
+    if(run!==rpRun) return;
+    if(!n){ toast('Plan ideas for this week from the Pipeline, then play it again.'); return; }
+    if(reduce){ order.forEach(o=>o.card.classList.add('in')); show(n); $('rp-end').classList.add('on'); $('rp-cta').classList.add('on'); return; }
+    rp.classList.add('playing'); await sleep(800);
+    let last=null;
+    for(let i=0;i<n;i++){
+      if(run!==rpRun) return;
+      const o=order[i];
+      if(o.col!==last){ last&&last.classList.remove('on'); o.col.classList.add('on'); last=o.col; }
+      await sleep(i?240:420);
+      if(run!==rpRun) return;
+      o.card.classList.add('in'); o.slot.classList.add('ping'); show(i+1);
+      cnt.classList.remove('bump'); void cnt.offsetWidth; cnt.classList.add('bump');
+      await sleep(130);
+    }
+    await sleep(250); if(run!==rpRun) return;
+    last&&last.classList.remove('on'); rp.classList.remove('playing');
+    $('rp-end').classList.add('on'); await sleep(450); if(run===rpRun) $('rp-cta').classList.add('on');
+  }
+  // the replay covers only the main column, so the left menu stays visible
+  function rpFit(){
+    const vw=document.documentElement.clientWidth, m=document.querySelector('main').getBoundingClientRect();
+    const left=Math.round(m.left), right=Math.max(0,Math.round(vw-m.right));
+    rp.style.setProperty('--rp-left',left+'px'); rp.style.setProperty('--rp-right',right+'px'); rp.style.setProperty('--rp-w',(vw-left-right)+'px');
+  }
+  function openReplay(f916){
+    rp.classList.toggle('f916',!!f916); $('rp-916').setAttribute('aria-pressed',String(!!f916));
+    document.body.style.overflow='hidden'; rpFit(); rp.hidden=false;
+    if(rpReady) rpPlay(); else { rpPending=true; rpBuild(weekStart); $('rp-count').textContent='Loading your week…'; }
+  }
+  function rpGo(){ if(rpReady) return; rpReady=true; if(rpPending && !rp.hidden){ rpPending=false; rpPlay(); } }
+  function hideReplay(){ rpRun++; rp.hidden=true; rp.classList.remove('playing'); document.body.style.overflow=''; }
+  function closeReplay(){ hideReplay(); if((location.hash||'').startsWith('#replay')) location.hash='#calendar'; }
+  addEventListener('resize',()=>{ if(!rp.hidden) rpFit(); });
+  $('cal-replay').addEventListener('click',()=>{ location.hash='#replay'; });
+  $('rp-again').addEventListener('click',rpPlay);
+  $('rp-close').addEventListener('click',closeReplay);
+  $('rp-916').addEventListener('click',()=>{ const on=!rp.classList.contains('f916'); rp.classList.toggle('f916',on); $('rp-916').setAttribute('aria-pressed',String(on)); history.replaceState(null,'',on?'#replay-916':'#replay'); rpFit(); rpPlay(); });
+  addEventListener('keydown',e=>{ if(rp.hidden) return; if(e.key==='Escape') closeReplay(); else if((e.key==='r'||e.key==='R') && !e.metaKey && !e.ctrlKey) rpPlay(); });
+
   // boot
   route();
   (async ()=>{
@@ -1011,7 +1216,7 @@ td img{width:34px;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:bl
     if(!db){
       $('status-pill').textContent='Sign in to claude.ai to see your data';
       ['ideas-new','winners','trends','pgrid'].forEach(id=>$(id).replaceChildren(empty('Your data shows up here','Open this link signed in to claude.ai.')));
-      $('chart-state').textContent='Open this link signed in to claude.ai.'; return;
+      $('chart-state').textContent='Open this link signed in to claude.ai.'; rpGo(); return;
     }
     let got=false; const timer=setTimeout(()=>{ if(!got){ $('status-pill').className='pill warn'; $('status-pill').textContent='Data unreachable for now'; } },10000);
     const ok=()=>{ if(!got){ got=true; clearTimeout(timer); } };
@@ -1022,7 +1227,9 @@ td img{width:34px;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:bl
       if(d.exists){ CFG = Object.assign({}, DEFAULT, d.data()); try{ localStorage.setItem('monstudio-cfg', JSON.stringify(CFG)); }catch(e){} }
       applyConfig(); weekStart=mondayOf(todayStr); calMonth=todayStr.slice(0,7); renderIdeas(); renderStats(); renderMeta();
     }, err);
-    sub('ideas','ideas',renderIdeas);
+    db.collection('ideas').onSnapshot(s=>{ if(!s.metadata.fromCache) ok(); S.ideas=s.docs.map(d=>Object.assign({id:d.id},d.data())); renderIdeas(); if(!s.metadata.fromCache) setTimeout(rpGo,600); }, err);
+    setTimeout(rpGo,5000);
+    if(window.claude && window.claude.use) window.claude.use('assets').then(a=>{ assets=a; if(a) renderIdeas(); }).catch(()=>{});
     sub('winners','winners',()=>{ renderWinners(); renderIdeas(); });
     sub('creators','creators',renderCreators);
     sub('trends','trends',renderTrends);

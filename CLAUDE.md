@@ -21,6 +21,7 @@ Follow `.claude/skills/studio-setup/SKILL.md` from step 0. It takes about 10–1
 - "add @x" → add `creators/x` (TikTok) or `creators/ig-x` with `platform:"instagram"` (`active:true`), or tell them they can add it on the page under Competitors. If they use both platforms and didn't say which, ask.
 - "add my Instagram / TikTok" → `studio-setup` step 0.
 - **Instagram Insights** (they send screenshots or numbers for a post): match the post (date, cover, caption), then merge the numbers you can read into `posts/ig-<shortcode>`: `views`, `saves`, `shares`, `reach` if shown, plus `insightsAt:TODAY`. Confirm in one line. The morning scan never overwrites them.
+- **Plan my week** (Calendar → ▶ Plan my week, or `#replay` / `#replay-916`): an animation of the calendar's current week. It uses planned ideas (`plannedDate`, `plannedSlot`) and that week's posts. A planned idea's picture is `ideas/<id>.cover` (`/_blob/<id>`, they add it on the page with **Add a cover**, or you upload one with `upload_asset` and set it); without one it shows a placeholder card. Optional `meta/config.replayCta` (short text, e.g. "Follow for more ✦") shows at the end of the 9:16 version.
 - "it doesn't work": read `meta/status.error` and the last `studio/data/run-*.json`, explain in one line, fix, rerun.
 
 ## Rules
